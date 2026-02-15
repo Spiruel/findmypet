@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Local runtime data
+data/
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+uploads/
+tmp/
+
+# Downloaded ML checkpoints (fetched at build/setup time)
+services/ml/vendor/PetFace/pretrained/*.pt
+services/ml/weights/*.pt
+services/ml/benchmarks/_cache/
+services/ml/benchmarks/*.pt
+services/ml/.pytest_cache/
+*.pt
+*.pth
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,78 @@
+{
+  "n_query": 145,
+  "n_gallery_named": 66,
+  "n_genuine": 119,
+  "n_impostor": 26,
+  "genuine_dist_median": 0.17883956159691428,
+  "impostor_dist_median": 0.30057013667113497,
+  "best_threshold": 0.31101694915254235,
+  "best_f1": 0.794759825327511,
+  "at_0.27": {
+    "precision": 0.8415841584158416,
+    "recall": 0.7142857142857143,
+    "f1": 0.7727272727272727,
+    "impostor_accept": 0.07692307692307693
+  },
+  "per_identity_recall": {
+    "charles": [
+      26,
+      32
+    ],
+    "clara": [
+      3,
+      7
+    ],
+    "coco": [
+      6,
+      14
+    ],
+    "crystal": [
+      5,
+      5
+    ],
+    "ginge": [
+      25,
+      29
+    ],
+    "lightning": [
+      2,
+      4
+    ],
+    "lola": [
+      4,
+      6
+    ],
+    "mabel": [
+      5,
+      6
+    ],
+    "mia": [
+      1,
+      1
+    ],
+    "morgana": [
+      5,
+      8
+    ],
+    "thunder": [
+      3,
+      7
+    ]
+  },
+  "enrolled_photos_match_rate": [
+    0.3592436974789916,
+    0.5334033613445378,
+    0.6250900900900901,
+    0.7217117117117117,
+    0.7550943396226415,
+    0.7371153846153846
+  ],
+  "geo_gate": {
+    "baseline_tp": 85,
+    "baseline_fp": 16,
+    "gated_tp": 91,
+    "gated_fp": 4,
+    "baseline_precision": 0.8415841584158416,
+    "gated_precision": 0.9578947368421052
+  }
+}

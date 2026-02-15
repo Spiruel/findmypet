@@ -1,0 +1,51 @@
+services:
+  ml:
+    build:
+      context: ./services/ml
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      ML_HOST: "0.0.0.0"
+      ML_PORT: "8001"
+      ML_DEVICE: "${ML_DEVICE:-auto}"
+      EMBEDDER_BACKEND: "${EMBEDDER_BACKEND:-petface}"
+      PETFACE_BACKBONE: "${PETFACE_BACKBONE:-r50}"
+      HYBRID_BODY_BACKEND: "${HYBRID_BODY_BACKEND:-megadescriptor}"
+      DINOV3_MODEL_ID: "${DINOV3_MODEL_ID:-facebook/dinov3-vitb16-pretrain-lvd1689m}"
+      MEGADESCRIPTOR_MODEL_ID: "${MEGADESCRIPTOR_MODEL_ID:-hf-hub:BVRA/MegaDescriptor-L-384}"
+      ENABLE_FLIP_TTA: "${ENABLE_FLIP_TTA:-true}"
+      ENABLE_BODY_FALLBACK: "${ENABLE_BODY_FALLBACK:-true}"
+      PRELOAD_MODELS: "${PRELOAD_MODELS:-true}"
+      HF_TOKEN: "${HF_TOKEN:-}"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  bff:
+    build:
+      context: .
+      dockerfile: apps/bff/Dockerfile
+    ports:
+      - "3001:3001"
+    depends_on:
+      ml:
+        condition: service_healthy
+    environment:
+      PORT: "3001"
+      ML_SERVICE_URL: "http://ml:8001"
+      DATABASE_PATH: "/app/data/findmypet.sqlite"
+      LOCAL_UPLOAD_DIR: "/app/data/uploads"
+      SERVE_STATIC: "true"
+      STATIC_DIR: "/app/apps/web/dist"
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:3001}"
+      R2_ENDPOINT: "${R2_ENDPOINT:-}"
+      R2_ACCESS_KEY_ID: "${R2_ACCESS_KEY_ID:-}"
+      R2_SECRET_ACCESS_KEY: "${R2_SECRET_ACCESS_KEY:-}"
+      R2_BUCKET: "${R2_BUCKET:-}"
+      R2_PUBLIC_URL: "${R2_PUBLIC_URL:-}"
+    volumes:
+      - ./data:/app/data

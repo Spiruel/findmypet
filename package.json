@@ -1,0 +1,26 @@
+{
+  "name": "findmypet-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n bff,web -c cyan,magenta \"npm run dev -w @findmypet/bff\" \"npm run dev -w @findmypet/web\"",
+    "dev:ml": "cd services/ml && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8001",
+    "build": "npm run build -w @findmypet/shared && npm run build -w @findmypet/bff && npm run build -w @findmypet/web",
+    "typecheck": "npm run typecheck -w @findmypet/shared && npm run typecheck -w @findmypet/bff && npm run typecheck -w @findmypet/web",
+    "lint": "npm run lint -w @findmypet/web",
+    "test": "npm run test -w @findmypet/shared && npm run test -w @findmypet/bff"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
